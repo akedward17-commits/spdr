@@ -1,0 +1,126 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+env/
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+backend/.venv/
+
+# Database files (don't push to GitHub - will seed on Railway)
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+backend/data/*.db
+backend/data/*.db-*
+
+# Environment files (SENSITIVE - never push!)
+.env
+.env.local
+.env.*.local
+backend/.env
+backend/.env.production
+frontend/.env.local
+
+# API Keys and secrets (IMPORTANT!)
+**/secrets.json
+**/*.pem
+**/*.key
+
+# ML Models (can be large, will retrain on Railway)
+backend/ml/models/*.pkl
+backend/ml/models/*.joblib
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+*.cover
+*.log
+.hypothesis/
+
+# Node.js / Frontend
+node_modules/
+.next/
+out/
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.vercel
+.turbo
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Coverage reports
+coverage/
+.nyc_output/
+
+# Build outputs
+dist/
+build/
+
+# Railway (generated on deployment)
+.railway/
