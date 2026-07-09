@@ -7,6 +7,7 @@ from sqlalchemy import select, func
 from app.db.database import init_db, get_db_session
 from app.db.models import Fixture, Prediction
 from app.api.routes import fixtures, predictions, bankroll, leagues
+from app.core.config import settings
 
 
 @asynccontextmanager
@@ -17,9 +18,13 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="SPDR Parlay System", version="0.1.0", lifespan=lifespan)
 
+# CORS origins are read from the ALLOWED_ORIGINS environment variable.
+# In Railway, set ALLOWED_ORIGINS to your frontend domain, e.g.:
+#   https://spdr-frontend.up.railway.app
+# Multiple origins can be comma-separated.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=settings.get_allowed_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
