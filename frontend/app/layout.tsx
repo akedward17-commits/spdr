@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,30 +15,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <nav className="sticky top-0 z-50 backdrop-blur-lg bg-white/80 border-b border-gray-200/50 shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
           <div className="max-w-[1200px] mx-auto px-8 py-4 flex items-center gap-8">
             {/* Logo with gradient */}
-            <a href="/" className="font-bold text-2xl tracking-tight bg-gradient-to-r from-[#FF6B6B] via-[#4ECDC4] to-[#45B7D1] bg-clip-text text-transparent hover:opacity-80 transition-opacity">
+            <Link href="/" className="font-bold text-2xl tracking-tight bg-gradient-to-r from-[#FF6B6B] via-[#4ECDC4] to-[#45B7D1] bg-clip-text text-transparent hover:opacity-80 transition-opacity">
               SPDR
-            </a>
+            </Link>
 
             {/* Nav Links */}
             <div className="flex items-center gap-6">
-              <a
+              <Link
                 href="/"
                 className="text-sm font-medium text-[#333] hover:bg-gradient-to-r hover:from-[#FF6B6B] hover:to-[#4ECDC4] hover:bg-clip-text hover:text-transparent transition-all duration-200"
               >
                 Match Week
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/top-picks"
                 className="text-sm font-medium text-[#333] hover:bg-gradient-to-r hover:from-[#FF6B6B] hover:to-[#4ECDC4] hover:bg-clip-text hover:text-transparent transition-all duration-200"
               >
                 Top Picks
-              </a>
-              <a
-                href="/bankroll"
-                className="text-sm font-medium text-[#333] hover:bg-gradient-to-r hover:from-[#FF6B6B] hover:to-[#4ECDC4] hover:bg-clip-text hover:text-transparent transition-all duration-200"
-              >
-                Bankroll
-              </a>
+              </Link>
             </div>
 
             {/* Right section - can add user menu later */}

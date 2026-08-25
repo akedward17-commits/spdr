@@ -16,7 +16,10 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Set build-time environment variable (will be overridden by runtime var)
+# Railway injects service variables as build args only for ARGs declared here.
+# NEXT_PUBLIC_* vars are inlined into the client bundle at build time, so this
+# must be set as a build variable in Railway (not just a runtime/service var).
+ARG NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 
 # Build Next.js application

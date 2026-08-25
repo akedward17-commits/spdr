@@ -161,7 +161,12 @@ NEXT_PUBLIC_API_URL=https://YOUR-BACKEND.railway.app
 ```
 **(Replace with your actual backend URL from Step 3.6)**
 
-4. Click **"Deploy"** to rebuild with environment variable
+`NEXT_PUBLIC_*` vars are baked into the client bundle at *build* time, not read
+at runtime — Railway passes them into the Dockerfile's `ARG NEXT_PUBLIC_API_URL`.
+That means every time you change this value you must trigger a fresh **build**
+(a plain restart isn't enough).
+
+4. Click **"Deploy"** to rebuild with the environment variable
 
 ### 4.3 Get Frontend URL
 
@@ -171,54 +176,21 @@ NEXT_PUBLIC_API_URL=https://YOUR-BACKEND.railway.app
 
 ---
 
-## Step 5: Update CORS (5 minutes)
+## Step 5: Update CORS (2 minutes)
 
-Your backend needs to allow requests from your frontend.
-
-### Option A: Update via Railway Variables
+The backend reads allowed frontend origins from the `ALLOWED_ORIGINS` env var
+(comma-separated), so no code change or redeploy-by-push is needed.
 
 1. Go to backend service → **"Variables"**
 2. Add or update:
 ```
 ALLOWED_ORIGINS=https://YOUR-FRONTEND.railway.app
 ```
-
-### Option B: Update Code (Recommended)
-
-1. Edit `backend/main.py`
-2. Find the CORS middleware section:
-```python
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # ← Update this
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+For multiple origins (e.g. local dev + production), separate with commas:
 ```
-
-3. Change to:
-```python
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",  # Local development
-        "https://YOUR-FRONTEND.railway.app",  # Production
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+ALLOWED_ORIGINS=http://localhost:3000,https://YOUR-FRONTEND.railway.app
 ```
-
-4. Commit and push:
-```bash
-git add backend/main.py
-git commit -m "Update CORS for production"
-git push
-```
-
-Railway will auto-deploy when you push to GitHub!
+3. Railway restarts the service automatically when you save a variable.
 
 ---
 

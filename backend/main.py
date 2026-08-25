@@ -4,9 +4,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime
 from sqlalchemy import select, func
 
-from app.db.database import init_db, get_db_session
+from app.core.config import settings
+from app.db.database import init_db, get_db
 from app.db.models import Fixture, Prediction
-from app.api.routes import fixtures, predictions, bankroll, leagues
+from app.api.routes import fixtures, predictions, leagues
 from app.scheduler import start_scheduler
 
 
@@ -22,7 +23,7 @@ app = FastAPI(title="SPDR Parlay System", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=settings.get_allowed_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -31,7 +32,6 @@ app.add_middleware(
 app.include_router(leagues.router, prefix="/api/leagues", tags=["leagues"])
 app.include_router(fixtures.router, prefix="/api/fixtures", tags=["fixtures"])
 app.include_router(predictions.router, prefix="/api/predictions", tags=["predictions"])
-app.include_router(bankroll.router, prefix="/api/bankroll", tags=["bankroll"])
 
 
 @app.get("/health")
@@ -52,7 +52,7 @@ async def health_detailed():
 
     # Check database connectivity
     try:
-        async for db in get_db_session():
+        async for db in get_db():
             # Test database query
             result = await db.execute(select(func.count(Fixture.id)))
             fixture_count = result.scalar()
@@ -110,7 +110,7 @@ async def health_detailed():
 async def health_ready():
     """Readiness check - returns OK if system is ready to serve traffic"""
     try:
-        async for db in get_db_session():
+        async for db in get_db():
             # Check database has data
             result = await db.execute(select(func.count(Fixture.id)))
             fixture_count = result.scalar()

@@ -126,29 +126,3 @@ class Prediction(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
     fixture = relationship("Fixture", back_populates="predictions")
-    bet = relationship("Bet", back_populates="prediction", uselist=False)
-
-
-class Bet(Base):
-    __tablename__ = "bets"
-
-    id = Column(Integer, primary_key=True)
-    prediction_id = Column(Integer, ForeignKey("predictions.id"))
-    stake = Column(Float, nullable=False)
-    odds_taken = Column(Float, nullable=False)
-    outcome = Column(String)
-    profit_loss = Column(Float)
-    placed_at = Column(DateTime, default=datetime.utcnow)
-    settled_at = Column(DateTime)
-    notes = Column(Text)
-
-    prediction = relationship("Prediction", back_populates="bet")
-
-
-class Bankroll(Base):
-    __tablename__ = "bankroll"
-
-    id = Column(Integer, primary_key=True)
-    amount = Column(Float, nullable=False)
-    note = Column(String)
-    updated_at = Column(DateTime, default=datetime.utcnow)

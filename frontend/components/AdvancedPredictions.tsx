@@ -1,6 +1,14 @@
 "use client";
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
+import {
+  HandicapSides,
+  TeamGoalAchievementSides,
+  BttsOutcome,
+  ExactGoalTotal,
+  TopPrediction,
+  MatchCombination,
+} from "@/lib/api";
 
 interface ConfidenceBadgeProps {
   confidence: string;
@@ -41,7 +49,7 @@ function ProbabilityBar({ probability, label }: ProbabilityBarProps) {
   );
 }
 
-export function HandicapSection({ handicaps }: { handicaps: any }) {
+export function HandicapSection({ handicaps }: { handicaps: HandicapSides }) {
   return (
     <Card padding="lg">
       <h2 className="text-2xl font-bold text-[#2C3E50] mb-6">🎯 Advanced Handicap Analysis</h2>
@@ -50,7 +58,7 @@ export function HandicapSection({ handicaps }: { handicaps: any }) {
         <div>
           <h3 className="text-lg font-semibold text-[#FF6B6B] mb-4">Home Team Handicaps</h3>
           <div className="space-y-4">
-            {handicaps.home.map((h: any, idx: number) => (
+            {handicaps.home.map((h, idx) => (
               <div key={idx} className="p-4 bg-gray-50 rounded-lg">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-semibold text-gray-800">{h.line}</span>
@@ -81,7 +89,7 @@ export function HandicapSection({ handicaps }: { handicaps: any }) {
         <div>
           <h3 className="text-lg font-semibold text-[#4ECDC4] mb-4">Away Team Handicaps</h3>
           <div className="space-y-4">
-            {handicaps.away.map((h: any, idx: number) => (
+            {handicaps.away.map((h, idx) => (
               <div key={idx} className="p-4 bg-gray-50 rounded-lg">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-semibold text-gray-800">{h.line}</span>
@@ -112,7 +120,7 @@ export function HandicapSection({ handicaps }: { handicaps: any }) {
   );
 }
 
-export function TeamGoalAchievements({ achievements, homeTeam, awayTeam }: { achievements: any; homeTeam: string; awayTeam: string }) {
+export function TeamGoalAchievements({ achievements, homeTeam, awayTeam }: { achievements: TeamGoalAchievementSides; homeTeam: string; awayTeam: string }) {
   return (
     <Card padding="lg">
       <h2 className="text-2xl font-bold text-[#2C3E50] mb-6">⚽ Team Goal Achievement Probabilities</h2>
@@ -120,7 +128,7 @@ export function TeamGoalAchievements({ achievements, homeTeam, awayTeam }: { ach
         <div>
           <h3 className="text-lg font-semibold text-[#FF6B6B] mb-4">{homeTeam}</h3>
           <div className="space-y-3">
-            {achievements.home.map((a: any, idx: number) => (
+            {achievements.home.map((a, idx) => (
               <div key={idx}>
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-sm font-medium text-gray-700">{a.threshold}</span>
@@ -134,7 +142,7 @@ export function TeamGoalAchievements({ achievements, homeTeam, awayTeam }: { ach
         <div>
           <h3 className="text-lg font-semibold text-[#4ECDC4] mb-4">{awayTeam}</h3>
           <div className="space-y-3">
-            {achievements.away.map((a: any, idx: number) => (
+            {achievements.away.map((a, idx) => (
               <div key={idx}>
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-sm font-medium text-gray-700">{a.threshold}</span>
@@ -150,12 +158,12 @@ export function TeamGoalAchievements({ achievements, homeTeam, awayTeam }: { ach
   );
 }
 
-export function BTTSDetailed({ btts }: { btts: any[] }) {
+export function BTTSDetailed({ btts }: { btts: BttsOutcome[] }) {
   return (
     <Card padding="lg">
       <h2 className="text-2xl font-bold text-[#2C3E50] mb-6">🔥 Detailed BTTS Analysis</h2>
       <div className="grid md:grid-cols-2 gap-4">
-        {btts.map((b: any, idx: number) => (
+        {btts.map((b, idx) => (
           <div key={idx} className="p-4 bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg">
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm font-semibold text-gray-800">{b.outcome}</span>
@@ -171,12 +179,12 @@ export function BTTSDetailed({ btts }: { btts: any[] }) {
   );
 }
 
-export function ExactGoalTotals({ totals }: { totals: any[] }) {
+export function ExactGoalTotals({ totals }: { totals: ExactGoalTotal[] }) {
   return (
     <Card padding="lg">
       <h2 className="text-2xl font-bold text-[#2C3E50] mb-6">📊 Exact Goal Totals (Ranked)</h2>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        {totals.map((t: any, idx: number) => (
+        {totals.map((t, idx) => (
           <div
             key={idx}
             className={`p-4 rounded-lg text-center ${
@@ -201,13 +209,13 @@ export function ExactGoalTotals({ totals }: { totals: any[] }) {
   );
 }
 
-export function Top20Predictions({ predictions }: { predictions: any[] }) {
+export function Top20Predictions({ predictions }: { predictions: TopPrediction[] }) {
   return (
     <Card padding="lg" className="bg-gradient-to-br from-blue-50 to-purple-50 border-2 border-blue-200">
       <h2 className="text-3xl font-bold text-[#2C3E50] mb-2">🏆 Top 20 Highest Probability Outcomes</h2>
       <p className="text-sm text-gray-600 mb-6">Ranked by mathematical confidence across all markets</p>
       <div className="space-y-3">
-        {predictions.map((pred: any, idx: number) => (
+        {predictions.map((pred, idx) => (
           <div
             key={idx}
             className={`p-4 rounded-lg flex items-center gap-4 ${
@@ -244,12 +252,12 @@ export function Top20Predictions({ predictions }: { predictions: any[] }) {
   );
 }
 
-export function MatchCombinations({ combinations }: { combinations: any[] }) {
+export function MatchCombinations({ combinations }: { combinations: MatchCombination[] }) {
   return (
     <Card padding="lg">
       <h2 className="text-2xl font-bold text-[#2C3E50] mb-6">🎲 Match Result Combinations</h2>
       <div className="grid md:grid-cols-2 gap-3">
-        {combinations.map((c: any, idx: number) => (
+        {combinations.map((c, idx) => (
           <div key={idx} className="p-4 bg-gray-50 rounded-lg flex items-center justify-between">
             <div>
               <p className="font-semibold text-gray-800">{c.outcome}</p>

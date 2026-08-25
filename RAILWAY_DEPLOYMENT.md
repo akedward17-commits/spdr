@@ -261,7 +261,9 @@ Once frontend is deployed and you have its Railway URL:
    ```
    ALLOWED_ORIGINS=https://YOUR_FRONTEND_URL.railway.app
    ```
-3. Or update `main.py` directly and push to GitHub
+   Comma-separate multiple origins if needed. The backend reads this at startup,
+   so a restart (which Railway triggers automatically on variable save) is enough
+   — no code change or redeploy required.
 
 ---
 

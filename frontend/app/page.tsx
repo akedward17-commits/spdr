@@ -12,7 +12,6 @@ export default function MatchWeekPage() {
   const [daysAhead, setDaysAhead] = useState(7);
 
   useEffect(() => {
-    setLoading(true);
     api.matchweek(daysAhead)
       .then(setFixtures)
       .catch((e) => setError(e.message))
@@ -53,7 +52,7 @@ export default function MatchWeekPage() {
           {[3, 7, 14].map((d) => (
             <button
               key={d}
-              onClick={() => setDaysAhead(d)}
+              onClick={() => { setLoading(true); setDaysAhead(d); }}
               className={`
                 px-4 py-2 rounded-full text-sm font-medium
                 transition-all duration-200

@@ -12,7 +12,6 @@ export default function TopPicksPage() {
   const [minEv, setMinEv] = useState(0.05);
 
   useEffect(() => {
-    setLoading(true);
     api
       .topPicks(minEv)
       .then(setPicks)
@@ -40,7 +39,7 @@ export default function TopPicksPage() {
             {[0, 0.03, 0.05, 0.10].map((ev) => (
               <button
                 key={ev}
-                onClick={() => setMinEv(ev)}
+                onClick={() => { setLoading(true); setMinEv(ev); }}
                 className={`
                   px-4 py-2 rounded-full text-sm font-medium
                   transition-all duration-200
@@ -187,7 +186,7 @@ export default function TopPicksPage() {
         <h3 className="text-lg font-bold text-blue-900 mb-2">💡 About Top Picks</h3>
         <p className="text-sm text-blue-800 leading-relaxed">
           These picks are ranked by Expected Value (EV), which represents the estimated profit per unit
-          staked over the long run. A higher EV indicates a better theoretical bet, assuming the model's
+          staked over the long run. A higher EV indicates a better theoretical bet, assuming the model&apos;s
           probability assessment is accurate. Kelly Fraction suggests optimal stake sizing as a percentage
           of your bankroll.
         </p>

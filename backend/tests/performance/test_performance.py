@@ -186,14 +186,6 @@ class PerformanceTester:
             concurrent=1
         )
 
-        # Test bankroll
-        self.results["bankroll"] = await self.test_endpoint(
-            "/api/bankroll/",
-            "Bankroll Status",
-            iterations=10,
-            concurrent=1
-        )
-
         # Test leagues
         self.results["leagues"] = await self.test_endpoint(
             "/api/leagues/",

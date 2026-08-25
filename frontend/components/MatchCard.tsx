@@ -2,7 +2,6 @@
 import { Fixture } from "@/lib/api";
 import { formatDate, evBadgeBg, marketLabel, leagueEmoji } from "@/lib/utils";
 import Card from "@/components/ui/Card";
-import Badge from "@/components/ui/Badge";
 
 interface Props {
   fixture: Fixture;

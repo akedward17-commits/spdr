@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import Link from "next/link";
 import { api, MatchAnalysis } from "@/lib/api";
 import Card from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
@@ -23,7 +24,6 @@ export default function FixtureDetailPage() {
 
   useEffect(() => {
     if (isNaN(id)) return;
-    setLoading(true);
     api
       .fixtureAnalysis(id)
       .then(setAnalysis)
@@ -49,18 +49,17 @@ export default function FixtureDetailPage() {
     );
   }
 
-  const { fixture, outcome_probabilities, expected_goals, correct_scores, winning_margins,
-          goals_markets, btts, handicaps, team_goals, first_half, second_half,
-          context, confidence_ratings, recommended_value, summary, data_gaps } = analysis;
+  const { fixture, outcome_probabilities, expected_goals, correct_scores,
+          goals_markets, context, confidence_ratings, recommended_value, summary, data_gaps } = analysis;
 
   return (
     <div className="space-y-8">
       {/* Back button */}
-      <a href="/" className="inline-block">
+      <Link href="/" className="inline-block">
         <Button variant="ghost" size="sm">
           ← Back to Match Week
         </Button>
-      </a>
+      </Link>
 
       {/* Match Header */}
       <Card padding="lg" className="relative overflow-hidden">
@@ -128,7 +127,7 @@ export default function FixtureDetailPage() {
             🎯 Recommended Value Bets
           </h2>
           <div className="space-y-3">
-            {recommended_value.map((pick: any, idx: number) => (
+            {recommended_value.map((pick, idx) => (
               <div
                 key={idx}
                 className="flex items-center justify-between p-4 bg-emerald-50 border border-emerald-200 rounded-[12px]"
@@ -217,7 +216,7 @@ export default function FixtureDetailPage() {
       <Card padding="lg">
         <h2 className="text-2xl font-bold text-[#2C3E50] mb-4">Most Likely Scores</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {correct_scores.slice(0, 8).map((score: any, idx: number) => (
+          {correct_scores.slice(0, 8).map((score, idx) => (
             <div
               key={idx}
               className="text-center p-4 bg-gradient-to-br from-gray-50 to-gray-100 rounded-[12px] border border-gray-200"
@@ -233,7 +232,7 @@ export default function FixtureDetailPage() {
       <Card padding="lg">
         <h2 className="text-2xl font-bold text-[#2C3E50] mb-4">Goals Markets</h2>
         <div className="space-y-3">
-          {goals_markets.map((market: any, idx: number) => (
+          {goals_markets.map((market, idx) => (
             <div key={idx} className="flex items-center gap-4 p-4 bg-gray-50 rounded-[12px]">
               <span className="font-semibold text-gray-800 w-24">Over {market.line}</span>
               <div className="flex-1 flex gap-4">
@@ -260,7 +259,7 @@ export default function FixtureDetailPage() {
       <Card padding="lg">
         <h2 className="text-2xl font-bold text-[#2C3E50] mb-4">Confidence Ratings</h2>
         <div className="space-y-3">
-          {confidence_ratings.map((rating: any, idx: number) => (
+          {confidence_ratings.map((rating, idx) => (
             <div key={idx} className="flex items-center gap-4">
               <span className="flex-1 text-gray-700">{rating.market}</span>
               <div className="flex-1">
@@ -396,7 +395,7 @@ export default function FixtureDetailPage() {
                   {fixture.home_team} Winning Margins
                 </h3>
                 <div className="space-y-3">
-                  {analysis.exact_winning_margins.home.map((m: any, idx: number) => (
+                  {analysis.exact_winning_margins.home.map((m, idx) => (
                     <div key={idx} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                       <span className="text-sm font-medium text-gray-700">{m.margin}</span>
                       <div className="flex items-center gap-3">
@@ -417,7 +416,7 @@ export default function FixtureDetailPage() {
                   {fixture.away_team} Winning Margins
                 </h3>
                 <div className="space-y-3">
-                  {analysis.exact_winning_margins.away.map((m: any, idx: number) => (
+                  {analysis.exact_winning_margins.away.map((m, idx) => (
                     <div key={idx} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
                       <span className="text-sm font-medium text-gray-700">{m.margin}</span>
                       <div className="flex items-center gap-3">
@@ -443,7 +442,7 @@ export default function FixtureDetailPage() {
                   {fixture.home_team} Goal Lines
                 </h3>
                 <div className="space-y-4">
-                  {analysis.team_totals_advanced.home.map((line: any, idx: number) => (
+                  {analysis.team_totals_advanced.home.map((line, idx) => (
                     <div key={idx} className="space-y-2">
                       <p className="text-sm font-semibold text-gray-700">Over/Under {line.line}</p>
                       <div className="grid grid-cols-2 gap-2">
@@ -466,7 +465,7 @@ export default function FixtureDetailPage() {
                   {fixture.away_team} Goal Lines
                 </h3>
                 <div className="space-y-4">
-                  {analysis.team_totals_advanced.away.map((line: any, idx: number) => (
+                  {analysis.team_totals_advanced.away.map((line, idx) => (
                     <div key={idx} className="space-y-2">
                       <p className="text-sm font-semibold text-gray-700">Over/Under {line.line}</p>
                       <div className="grid grid-cols-2 gap-2">

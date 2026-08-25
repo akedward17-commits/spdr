@@ -82,15 +82,11 @@ Complete this checklist before deploying SPDR to production to ensure system rel
 
 ### 4. CORS Configuration
 
-- [ ] **Update CORS settings in `main.py`**
-  ```python
-  app.add_middleware(
-      CORSMiddleware,
-      allow_origins=["https://yourdomain.com"],  # Specific domain
-      allow_credentials=True,
-      allow_methods=["GET", "POST", "PUT", "DELETE"],
-      allow_headers=["*"],
-  )
+- [ ] **Set `ALLOWED_ORIGINS` env var** to your deployed frontend URL(s)
+  (comma-separated for multiple). `main.py` reads this via
+  `settings.get_allowed_origins()` — no code change needed:
+  ```
+  ALLOWED_ORIGINS=https://yourdomain.com
   ```
 
 ### 5. API Rate Limiting
@@ -110,6 +106,15 @@ Complete this checklist before deploying SPDR to production to ensure system rel
 ## Performance Optimization
 
 ### 7. Database Optimization
+
+- [ ] **Ensure the database survives redeploys** — Railway's container filesystem
+  is ephemeral. Either:
+  - Attach a Railway **Postgres** plugin and set `DATABASE_URL` (already
+    supported by `get_database_url()`), **or**
+  - Attach a Railway **Volume** to the backend service — `get_database_url()`
+    automatically points the default SQLite file at `RAILWAY_VOLUME_MOUNT_PATH`
+    when that env var is present, so no code change is needed once the volume
+    is attached.
 
 - [ ] **Create database indexes**
   - Index on `fixture.match_date`

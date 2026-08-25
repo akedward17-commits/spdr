@@ -130,33 +130,6 @@ class TestPredictionsAPI:
             assert pick["ev"] >= 0.05
 
 
-class TestBankrollAPI:
-    """Test bankroll management endpoints"""
-
-    def test_get_bankroll(self, client):
-        """GET /api/bankroll/ should return bankroll info"""
-        response = client.get("/api/bankroll/")
-        assert response.status_code == 200
-        data = response.json()
-        assert "amount" in data
-
-    def test_set_bankroll(self, client):
-        """POST /api/bankroll/ should update bankroll"""
-        response = client.post("/api/bankroll/", json={"amount": 1000, "note": "Test"})
-        assert response.status_code == 200
-
-        # Verify it was set
-        get_response = client.get("/api/bankroll/")
-        assert get_response.json()["amount"] == 1000
-
-    def test_get_bets(self, client):
-        """GET /api/bankroll/bets should return bet history"""
-        response = client.get("/api/bankroll/bets")
-        assert response.status_code == 200
-        data = response.json()
-        assert isinstance(data, list)
-
-
 class TestLeaguesAPI:
     """Test leagues endpoints"""
 

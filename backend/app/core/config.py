@@ -16,6 +16,14 @@ class Settings(BaseSettings):
         if url.startswith("postgresql://"):
             return url.replace("postgresql://", "postgresql+asyncpg://", 1)
 
+        # Railway's container filesystem is ephemeral — every redeploy wipes it.
+        # If a Railway volume is attached, Railway sets RAILWAY_VOLUME_MOUNT_PATH,
+        # so point the default SQLite file there instead of the throwaway ./data dir.
+        if url == self.DATABASE_URL:
+            volume_path = os.getenv("RAILWAY_VOLUME_MOUNT_PATH")
+            if volume_path:
+                return f"sqlite+aiosqlite:///{volume_path.rstrip('/')}/spdr.db"
+
         return url
 
     # football-data.org  (https://www.football-data.org/client/register)
@@ -32,8 +40,15 @@ class Settings(BaseSettings):
 
     # App
     APP_ENV: str = "development"
-    SEASON: str = "2025"
+    SEASON: str = "2026"
     QUARTER_KELLY: float = 0.25                          # stake sizing multiplier
+
+    # Comma-separated list of allowed frontend origins for CORS, e.g.
+    # "https://spdr.up.railway.app,https://spdr.example.com"
+    ALLOWED_ORIGINS: str = "http://localhost:3000"
+
+    def get_allowed_origins(self) -> list[str]:
+        return [origin.strip() for origin in self.ALLOWED_ORIGINS.split(",") if origin.strip()]
 
 
 settings = Settings()
