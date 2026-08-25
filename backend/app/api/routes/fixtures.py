@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, time
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
@@ -18,6 +18,8 @@ async def get_matchweek(
 ):
     now = datetime.utcnow()
     cutoff = now + timedelta(days=days_ahead)
+    # Only ever show yesterday, today, and future fixtures — never ones already played.
+    window_start = datetime.combine((now - timedelta(days=1)).date(), time.min)
 
     query = (
         select(Fixture)
@@ -28,7 +30,7 @@ async def get_matchweek(
             selectinload(Fixture.odds),
             selectinload(Fixture.predictions),
         )
-        .where(Fixture.match_date >= now, Fixture.match_date <= cutoff, Fixture.status == "SCHEDULED")
+        .where(Fixture.match_date >= window_start, Fixture.match_date <= cutoff, Fixture.status == "SCHEDULED")
         .order_by(Fixture.match_date)
     )
 

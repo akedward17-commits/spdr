@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, time
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
@@ -38,12 +39,20 @@ async def get_top_predictions(
     limit: int = 20,
     db: AsyncSession = Depends(get_db),
 ):
+    # Only ever show yesterday, today, and future fixtures — never ones already played.
+    window_start = datetime.combine((datetime.utcnow() - timedelta(days=1)).date(), time.min)
+
     result = await db.execute(
         select(Prediction)
+        .join(Fixture, Prediction.fixture_id == Fixture.id)
         .options(selectinload(Prediction.fixture).selectinload(Fixture.home_team),
                  selectinload(Prediction.fixture).selectinload(Fixture.away_team),
                  selectinload(Prediction.fixture).selectinload(Fixture.league))
-        .where(Prediction.ev >= min_ev)
+        .where(
+            Prediction.ev >= min_ev,
+            Fixture.match_date >= window_start,
+            Fixture.status == "SCHEDULED",
+        )
         .order_by(Prediction.ev.desc())
         .limit(limit)
     )
