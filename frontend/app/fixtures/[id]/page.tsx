@@ -23,7 +23,10 @@ export default function FixtureDetailPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (isNaN(id)) return;
+    if (isNaN(id)) {
+      setLoading(false);
+      return;
+    }
     api
       .fixtureAnalysis(id)
       .then(setAnalysis)
