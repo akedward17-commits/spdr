@@ -7,12 +7,15 @@ from sqlalchemy import select, func
 from app.db.database import init_db, get_db_session
 from app.db.models import Fixture, Prediction
 from app.api.routes import fixtures, predictions, bankroll, leagues
+from app.scheduler import start_scheduler
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_db()
+    scheduler = start_scheduler()
     yield
+    scheduler.shutdown(wait=False)
 
 
 app = FastAPI(title="SPDR Parlay System", version="0.1.0", lifespan=lifespan)

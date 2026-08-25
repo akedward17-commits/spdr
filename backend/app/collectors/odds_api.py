@@ -51,7 +51,11 @@ async def fetch_odds_for_league(db: AsyncSession, league_code: str) -> int:
             resp = await client.get(url, params=params)
             if resp.status_code == 422:
                 continue             # market not supported for this sport
-            resp.raise_for_status()
+            if resp.status_code >= 400:
+                # Raise without exposing the request URL — it contains apiKey as a query param.
+                raise RuntimeError(
+                    f"Odds API error {resp.status_code} for sport={sport_key} market={odds_market}"
+                )
             events = resp.json()
 
             for event in events:
