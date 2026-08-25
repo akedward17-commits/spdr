@@ -51,6 +51,7 @@ async def get_top_predictions(
     return [
         {
             "id": p.id,
+            "fixture_id": p.fixture_id,
             "fixture": f"{p.fixture.home_team.name} vs {p.fixture.away_team.name}" if p.fixture else None,
             "league": p.fixture.league.name if p.fixture and p.fixture.league else None,
             "match_date": p.fixture.match_date.isoformat() if p.fixture else None,

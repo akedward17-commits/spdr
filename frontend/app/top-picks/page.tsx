@@ -99,7 +99,7 @@ export default function TopPicksPage() {
       {!loading && !error && picks.length > 0 && (
         <div className="space-y-4">
           {picks.map((pick, idx) => (
-            <a key={idx} href={`/fixtures/${pick.id}`} className="block">
+            <a key={idx} href={`/fixtures/${pick.fixture_id}`} className="block">
               <Card hover padding="lg" className="relative overflow-hidden group">
                 {/* EV Rank Badge */}
                 <div className="absolute top-4 right-4">
